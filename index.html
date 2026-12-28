@@ -14,7 +14,7 @@
 <section class="card"><h2 id="deviceTitle">O que você quer manter ligado?</h2><p class="muted" id="deviceHelp">Escolha os aparelhos. Você pode adicionar quantos quiser.</p><div id="devices"></div>
 <button class="add" id="add" type="button">＋ Adicionar outro aparelho</button>
 <p class="hint">Em cada aparelho, escolha uma opção do catálogo. Se não encontrar o seu, selecione “Cadastrar outro aparelho” na mesma lista e informe o nome e a potência aproximada.</p>
-<div class="buy-only show" id="buyFields"><div class="field period" style="margin-top:18px"><label for="period">Por quanto tempo deseja usar os aparelhos?</label><select id="period"><option value="6">6 horas</option><option value="12">12 horas</option><option value="24" selected>1 dia (24 horas)</option><option value="48">2 dias</option><option value="72">3 dias</option></select></div></div>
+<div class="buy-only show" id="buyFields"><div class="field period" style="margin-top:18px"><label for="period">Por quantos dias deseja manter essa rotina?</label><select id="period"><option value="1" selected>1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option></select></div></div>
 <div class="own-only" id="ownFields"><div class="field" style="margin-top:18px;max-width:340px"><label for="station">Qual é a capacidade da sua estação? (Wh)</label><input id="station" type="number" min="1" placeholder="Ex.: 1024"><p class="hint">Você encontra esse número nas especificações da estação. Se estiver escrito 1 kWh, informe 1000 Wh.</p></div></div>
 </section>
 <div class="error" id="error" role="alert"></div><button class="primary" id="go" type="button">Calcular qual estação comprar</button>
@@ -62,7 +62,7 @@ document.getElementById('go').addEventListener('click',()=>{
  const usableFactor=.765,station=Number(document.getElementById('station').value);
  if(own&&(!station||station<=0)){error.textContent='Informe a capacidade da sua estação em Wh. Exemplo: uma estação de 1 kWh tem 1000 Wh.';error.style.display='block';return;}
  const hours=own?(station*usableFactor)/watts:NaN;
- const need=own?station:(whDay*(Number(document.getElementById('period').value)/24)/usableFactor*1.2);
+ const need=own?station:(whDay*Number(document.getElementById('period').value)/usableFactor*1.2);
  document.getElementById('answerLabel').textContent=own?'Com esses aparelhos ligados ao mesmo tempo, sua estação deve durar aproximadamente:':'Para o período escolhido, procure uma estação com capacidade de pelo menos:';
  document.getElementById('answer').textContent=own?duration(hours):fmt(need)+' Wh';
  document.getElementById('explain').textContent=own?'Estimativa baseada na capacidade informada e na potência dos aparelhos ligados juntos.':'A recomendação inclui uma margem para perdas e segurança.';
