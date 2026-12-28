@@ -19,10 +19,11 @@
 </div></section>
 <section class="panel"><h2>Quais aparelhos você quer ligar?</h2><p class="hint">Selecione um aparelho, informe a quantidade e as horas de uso por dia.</p>
 <div id="loads"></div>
-<button class="btn add" id="add" type="button">+ Adicionar aparelho</button>
-<div class="custom" id="custom"><div class="field"><label for="customName">Nome do aparelho</label><input id="customName" placeholder="Ex.: Bomba d'água"></div><div class="field"><label for="customWatts">Potência aproximada (W)</label><input id="customWatts" type="number" min="1" placeholder="Ex.: 500"></div><button class="btn add" id="confirmCustom" type="button">Adicionar à lista</button></div>
-<p class="hint">Não encontrou seu aparelho? Use “Adicionar aparelho personalizado”. A potência dos itens comuns já vem preenchida como referência.</p>
-<div class="fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><div class="field"><label for="days">Por quantos dias deseja usar?</label><select id="days"><option value="0.5">12 horas</option><option value="1" selected>1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div></div>
+<button class="btn add" id="add" type="button">+ Adicionar outro aparelho</button>
+<p class="hint">Cada toque adiciona uma nova linha para escolher outro aparelho da lista. Para um aparelho fora da lista, escolha “Outro aparelho” no seletor.</p>
+<div class="fields" id="buyFields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><div class="field"><label for="days">Por quanto tempo quer manter os aparelhos?</label><select id="days"><option value="0.5">12 horas</option><option value="1" selected>1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div></div>
+<div class="existing fields" id="existing" style="grid-template-columns:1fr;gap:12px;margin-top:16px"><div class="field"><label for="capacity">Capacidade da sua estação (Wh)</label><input id="capacity" type="number" min="1" placeholder="Ex.: 1024"></div></div>
+
 <div class="existing fields" id="existing" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><div class="field"><label for="capacity">Capacidade da sua estação (Wh)</label><input id="capacity" type="number" min="1" placeholder="Ex.: 1024"></div><div class="field"><label for="continuous">Potência contínua (W) — se souber</label><input id="continuous" type="number" min="0" placeholder="Ex.: 1800"></div><div class="field"><label for="surge">Potência de pico (W) — se souber</label><input id="surge" type="number" min="0" placeholder="Ex.: 3000"></div></div>
 <details class="advanced"><summary>Ajustes avançados (opcional)</summary><div class="fields">
 <div class="field"><label for="eff">Eficiência do inversor (%)</label><input id="eff" type="number" min="1" max="100" value="90"></div>
@@ -38,43 +39,54 @@
 </main>
 <script>
 (function(){
-const catalog=[['Geladeira',150],['TV',100],['Roteador / modem',12],['Notebook',65],['Computador',250],['Ventilador',80],['Iluminação (lâmpada LED)',10],['Ar-condicionado',1200],['Carregador de celular',10],['Bomba d’água',500]];
+const catalog=[['Geladeira',150],['TV',100],['Roteador / modem',12],['Notebook',65],['Computador',250],['Ventilador',80],['Iluminação LED',10],['Ar-condicionado',1200],['Carregador de celular',10],['Bomba d’água',500]];
 const loads=document.getElementById('loads');let nextId=0;
-function addLoad(selected='Roteador / modem',qty=1,hours=24,customW=null){
-const row=document.createElement('div');row.className='load';row.dataset.id=++nextId;
-const opts=catalog.map(([n,w])=>'<option value="'+n+'" data-w="'+w+'" '+(n===selected?'selected':'')+'>'+n+'</option>').join('');
-row.innerHTML='<div class="device field"><label>Aparelho</label><select class="deviceSelect">'+opts+'</select><input class="customDevice" type="text" placeholder="Nome do aparelho" style="display:none;margin-top:6px"></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" step="1" value="'+qty+'"></div><div class="field"><label>Horas/dia</label><input class="hours" type="number" min="0.1" max="24" step=".5" value="'+hours+'"></div><button class="btn remove" type="button">Remover</button>';
-const sel=row.querySelector('.deviceSelect');const name=row.querySelector('.customDevice');
-if(customW!==null){const opt=document.createElement('option');opt.value='__custom';opt.textContent=selected;sel.appendChild(opt);sel.value='__custom';name.value=selected;row.dataset.customWatts=customW;}
-
-row.querySelector('.remove').addEventListener('click',()=>row.remove());loads.appendChild(row);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function addLoad(selected=catalog[0][0],qty=1,hours=1){
+ const row=document.createElement('div');row.className='load';row.dataset.id=++nextId;
+ const opts=catalog.map(([n,w])=>'<option value="'+esc(n)+'" data-w="'+w+'" '+(n===selected?'selected':'')+'>'+esc(n)+'</option>').join('');
+ row.innerHTML='<div class="device field"><label>Aparelho</label><select class="deviceSelect">'+opts+'<option value="__custom">Outro aparelho (informar potência)…</option></select><div class="customFields"><input class="customName" aria-label="Nome do aparelho" placeholder="Nome do aparelho"><input class="customWatts" aria-label="Potência em watts" type="number" min="1" placeholder="Potência (W)"></div></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" step="1" value="'+qty+'"></div><div class="field"><label>Horas/dia</label><input class="hours" type="number" min="0.1" max="24" step=".5" value="'+hours+'"></div><button class="btn remove" type="button">Remover</button>';
+ const sel=row.querySelector('.deviceSelect'),custom=row.querySelector('.customFields');
+ sel.addEventListener('change',()=>custom.classList.toggle('show',sel.value==='__custom'));
+ row.querySelector('.remove').addEventListener('click',()=>row.remove());loads.appendChild(row);
 }
 addLoad('Roteador / modem',1,24);addLoad('TV',1,4);addLoad('Geladeira',1,10);
-const customBox=document.getElementById('custom');
-document.getElementById('add').addEventListener('click',()=>{customBox.classList.toggle('show');document.getElementById('customName').focus();});
-document.getElementById('confirmCustom').addEventListener('click',()=>{const n=document.getElementById('customName').value.trim(),w=Number(document.getElementById('customWatts').value);if(!n||w<=0){showError('Informe o nome e a potência aproximada do aparelho personalizado.');return;}addLoad(n,1,1,w);customBox.classList.remove('show');document.getElementById('customName').value='';document.getElementById('customWatts').value='';});
+document.getElementById('add').addEventListener('click',()=>{addLoad(catalog[0][0],1,1);const rows=loads.querySelectorAll('.load');rows[rows.length-1].scrollIntoView({behavior:'smooth',block:'center'});});
 function mode(){return document.querySelector('input[name="mode"]:checked').value;}
-document.querySelectorAll('input[name="mode"]').forEach(x=>x.addEventListener('change',()=>document.getElementById('existing').classList.toggle('show',mode()==='own')));
+function updateMode(){
+ const own=mode()==='own';document.getElementById('existing').classList.toggle('show',own);
+ document.getElementById('buyFields').style.display=own?'none':'grid';
+ document.getElementById('calculate').textContent=own?'Calcular autonomia da minha estação':'Calcular estação recomendada';
+}
+document.querySelectorAll('input[name="mode"]').forEach(x=>x.addEventListener('change',updateMode));updateMode();
 function showError(s){const e=document.getElementById('error');e.textContent=s;e.style.display='block';}
 const fmt=n=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(n);
 function runtime(h){if(!isFinite(h)||h<=0)return'—';const mins=Math.round(h*60),d=Math.floor(mins/1440),hr=Math.floor((mins%1440)/60),m=mins%60;return(d?d+'d ':'')+(hr?hr+'h ':'')+(m?m+'min':'')||'menos de 1 min';}
 document.getElementById('calculate').addEventListener('click',()=>{
-const err=document.getElementById('error'),out=document.getElementById('result');err.style.display='none';out.classList.remove('show');
-let dailyWh=0,peakW=0,invalid=false,labels=[];
-[...loads.querySelectorAll('.load')].forEach(r=>{
-const sel=r.querySelector('.deviceSelect'),isCustom=sel.value==='__custom',w=isCustom?Number(r.dataset.customWatts):Number(sel.selectedOptions[0].dataset.w),name=isCustom?r.querySelector('.customDevice').value.trim():sel.value,q=Number(r.querySelector('.qty').value),h=Number(r.querySelector('.hours').value);
-if(!name||w<=0||q<=0||h<=0||h>24){invalid=true;return;}dailyWh+=w*q*h;peakW+=w*q;labels.push(name);
-});
-const days=Number(document.getElementById('days').value),eff=Number(document.getElementById('eff').value)/100,ret=Number(document.getElementById('retention').value)/100,margin=1+Number(document.getElementById('margin').value)/100,cap=Number(document.getElementById('capacity').value),cont=Number(document.getElementById('continuous').value),surge=Number(document.getElementById('surge').value);
-if(invalid||dailyWh<=0||!days||eff<=0||eff>1||ret<=0||ret>1||margin<1){showError('Confira a quantidade e as horas de uso dos aparelhos.');return;}
-const required=dailyWh*days/(eff*ret)*margin,usable=cap*eff*ret,actualHours=cap>0?usable/(dailyWh/24):NaN,own=mode()==='own';
-if(own&&!cap){showError('Informe a capacidade da sua estação em Wh para calcular a autonomia.');return;}
-document.getElementById('resultLabel').textContent=own?'Autonomia estimada da sua estação':'Capacidade recomendada para sua compra';
-document.getElementById('headline').textContent=own?runtime(actualHours):fmt(required)+' Wh';
-document.getElementById('summary').textContent=own?'Com os aparelhos e horários selecionados, esta é a autonomia teórica estimada.':'Para o período escolhido, procure uma estação com capacidade próxima ou superior a este valor.';
-document.getElementById('consumption').textContent=fmt(dailyWh)+' Wh/dia';document.getElementById('power').textContent=fmt(peakW)+' W';document.getElementById('capacityLabel').textContent=own?'Capacidade informada':'Capacidade sugerida';document.getElementById('capacityResult').textContent=own?fmt(cap)+' Wh':fmt(required)+' Wh';document.getElementById('runtime').textContent=own?runtime(actualHours):days+' dia(s) desejado(s)';
-let notes=[];if(own&&cont>0&&peakW>cont)notes.push('A soma das potências supera a potência contínua informada.');if(own&&surge>0&&peakW>surge)notes.push('A soma das potências supera o pico informado.');if(own&&actualHours<days*24)notes.push('A estação pode não alcançar o período desejado com essa carga.');if(!own)notes.push('Confira também a potência contínua e o pico de partida suportados pela estação antes da compra.');notes.push('Potências dos aparelhos são valores típicos e podem variar conforme o modelo.');document.getElementById('checks').textContent=notes.join(' ');
-out.classList.add('show');out.scrollIntoView({behavior:'smooth',block:'start'});
+ const err=document.getElementById('error'),out=document.getElementById('result');err.style.display='none';out.classList.remove('show');
+ let dailyWh=0,peakW=0,invalid=false;
+ [...loads.querySelectorAll('.load')].forEach(r=>{
+  const sel=r.querySelector('.deviceSelect'),custom=sel.value==='__custom';
+  const name=custom?r.querySelector('.customName').value.trim():sel.value;
+  const w=custom?Number(r.querySelector('.customWatts').value):Number(sel.selectedOptions[0].dataset.w);
+  const q=Number(r.querySelector('.qty').value),h=Number(r.querySelector('.hours').value);
+  if(!name||w<=0||q<=0||h<=0||h>24){invalid=true;return;}
+  dailyWh+=w*q*h;peakW+=w*q;
+ });
+ const own=mode()==='own',days=Number(document.getElementById('days').value),eff=Number(document.getElementById('eff').value)/100,ret=Number(document.getElementById('retention').value)/100,margin=1+Number(document.getElementById('margin').value)/100,cap=Number(document.getElementById('capacity').value);
+ if(invalid||dailyWh<=0||(!own&&(!days||days<=0))||eff<=0||eff>1||ret<=0||ret>1||margin<1){showError('Confira os aparelhos, a quantidade e as horas de uso.');return;}
+ if(own&&(!cap||cap<=0)){showError('Informe a capacidade da sua estação em Wh.');return;}
+ const required=dailyWh*days/(eff*ret)*margin,usable=cap*eff*ret,actualHours=usable/(dailyWh/24);
+ document.getElementById('resultLabel').textContent=own?'Autonomia estimada da sua estação':'Capacidade recomendada para sua compra';
+ document.getElementById('headline').textContent=own?runtime(actualHours):fmt(required)+' Wh';
+ document.getElementById('summary').textContent=own?'Tempo aproximado para alimentar os aparelhos selecionados.':'Capacidade estimada para manter os aparelhos pelo período escolhido.';
+ document.getElementById('consumption').textContent=fmt(dailyWh)+' Wh/dia';document.getElementById('power').textContent=fmt(peakW)+' W';
+ document.getElementById('capacityLabel').textContent=own?'Capacidade informada':'Capacidade recomendada';document.getElementById('capacityResult').textContent=own?fmt(cap)+' Wh':fmt(required)+' Wh';
+ document.getElementById('runtime').textContent=own?runtime(actualHours):days+' dia(s) desejado(s)';
+ let notes=[];if(own)notes.push('Os aparelhos podem exigir até '+fmt(peakW)+' W se ligados ao mesmo tempo. Confira se a potência contínua da estação suporta essa carga.');
+ if(!own)notes.push('Antes da compra, confira também a potência contínua e o pico de partida suportados pela estação.');
+ notes.push('Potências de aparelhos são valores típicos e podem variar conforme o modelo.');
+ document.getElementById('checks').textContent=notes.join(' ');out.classList.add('show');out.scrollIntoView({behavior:'smooth',block:'start'});
 });
 })();
 </script></body></html>
