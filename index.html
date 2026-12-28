@@ -12,8 +12,8 @@
 <label class="choice"><input type="radio" name="mode" value="own"><span>Já tenho uma estação<small>Descobrir quanto tempo ela dura.</small></span></label>
 </div></section>
 <section class="card"><h2 id="deviceTitle">O que você quer manter ligado?</h2><p class="muted" id="deviceHelp">Escolha os aparelhos. Você pode adicionar quantos quiser.</p><div id="devices"></div>
-<button class="add" id="add" type="button">＋ Adicionar aparelho</button>
-<p class="hint">Em cada linha, escolha um aparelho da lista. Se não encontrar o que procura, selecione “Cadastrar outro aparelho” e informe o nome e a potência aproximada.</p>
+<button class="add" id="add" type="button">＋ Adicionar outro aparelho</button>
+<p class="hint">Em cada aparelho, escolha uma opção do catálogo. Se não encontrar o seu, selecione “Cadastrar outro aparelho” na mesma lista e informe o nome e a potência aproximada.</p>
 <div class="buy-only show" id="buyFields"><div class="field period" style="margin-top:18px"><label for="period">Por quanto tempo deseja usar os aparelhos?</label><select id="period"><option value="6">6 horas</option><option value="12">12 horas</option><option value="24" selected>1 dia (24 horas)</option><option value="48">2 dias</option><option value="72">3 dias</option></select></div></div>
 <div class="own-only" id="ownFields"><div class="field" style="margin-top:18px;max-width:340px"><label for="station">Qual é a capacidade da sua estação? (Wh)</label><input id="station" type="number" min="1" placeholder="Ex.: 1024"><p class="hint">Você encontra esse número nas especificações da estação. Se estiver escrito 1 kWh, informe 1000 Wh.</p></div></div>
 </section>
@@ -28,7 +28,7 @@ const list=document.getElementById('devices');let id=0;
 function addDevice(){
  const row=document.createElement('div');row.className='device';row.dataset.id=++id;
  const opts='<option value="" selected disabled>Escolha um aparelho da lista</option>'+catalog.map(([n,w])=>'<option value="'+w+'">'+n+'</option>').join('');
- row.innerHTML='<div class="field"><label>Aparelho</label><select class="kind">'+opts+'<option value="custom">Cadastrar outro aparelho</option></select><div class="custom"><input class="customName" placeholder="Nome do aparelho"><input class="customW" type="number" min="1" placeholder="Potência W"></div></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" value="1"></div><div class="field"><label>Horas/dia</label><input class="hours" type="number" min="0.5" max="24" step="0.5" value="24"></div><button type="button" class="remove" aria-label="Remover aparelho">×</button>';
+ row.innerHTML='<div class="field"><label>Aparelho</label><select class="kind">'+opts+'<option value="custom">Cadastrar outro aparelho</option></select><div class="custom"><input class="customName" placeholder="Nome do aparelho"><input class="customW" type="number" min="1" placeholder="Potência W"></div></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" value="1"></div><div class="field"><label>Horas por dia</label><input class="hours" type="number" min="0.5" max="24" step="0.5" placeholder="Ex.: 4"></div><button type="button" class="remove" aria-label="Remover aparelho">×</button>';
  const kind=row.querySelector('.kind');kind.addEventListener('change',()=>row.querySelector('.custom').classList.toggle('show',kind.value==='custom'));
  row.querySelector('.remove').addEventListener('click',()=>{if(list.children.length>1)row.remove();});
  list.appendChild(row);syncMode();
@@ -38,7 +38,7 @@ function syncMode(){
  const own=mode()==='own';document.getElementById('buyFields').classList.toggle('show',!own);document.getElementById('ownFields').classList.toggle('show',own);
  document.querySelectorAll('.hours').forEach(x=>x.closest('.field').style.display=own?'none':'flex');
  document.getElementById('deviceTitle').textContent=own?'Quais aparelhos você vai ligar na estação?':'O que você quer manter ligado?';
- document.getElementById('deviceHelp').textContent=own?'Selecione os aparelhos que ficarão ligados ao mesmo tempo.':'Escolha os aparelhos e informe por quantas horas por dia pretende usá-los.';
+ document.getElementById('deviceHelp').textContent=own?'Selecione os aparelhos que ficarão ligados ao mesmo tempo.':'Escolha os aparelhos e informe quantas horas por dia cada um ficará ligado.';
  document.getElementById('go').textContent=own?'Calcular por quanto tempo minha estação dura':'Calcular qual estação comprar';
  document.getElementById('result').classList.remove('show');
 }
@@ -55,10 +55,10 @@ document.getElementById('go').addEventListener('click',()=>{
   const w=custom?Number(row.querySelector('.customW').value):Number(kind.value);
   const name=custom?row.querySelector('.customName').value.trim():kind.selectedOptions[0].textContent;
   const q=Number(row.querySelector('.qty').value),h=own?24:Number(row.querySelector('.hours').value);
-  if(!name||!w||w<=0||!q||q<=0||!h||h<=0||h>24){invalid=true;return;}
+  if(!name||!w||w<=0||!q||q<=0||(!own&&(!h||h<=0||h>24))){invalid=true;return;}
   if(custom)customUsed=true;watts+=w*q;whDay+=w*q*h;
  });
- if(invalid||watts<=0){error.textContent='Escolha um aparelho da lista ou selecione “Cadastrar outro aparelho” e preencha nome e potência. Confira também quantidade e horas de uso.';error.style.display='block';return;}
+ if(invalid||watts<=0){error.textContent=own?'Para cada linha, escolha um aparelho do catálogo ou cadastre outro com nome e potência. Confira também a quantidade.':'Para cada linha, escolha um aparelho do catálogo ou cadastre outro com nome e potência. Informe também a quantidade e as horas de uso por dia.';error.style.display='block';return;}
  const usableFactor=.765,station=Number(document.getElementById('station').value);
  if(own&&(!station||station<=0)){error.textContent='Informe a capacidade da sua estação em Wh. Exemplo: uma estação de 1 kWh tem 1000 Wh.';error.style.display='block';return;}
  const hours=own?(station*usableFactor)/watts:NaN;
@@ -67,7 +67,7 @@ document.getElementById('go').addEventListener('click',()=>{
  document.getElementById('answer').textContent=own?duration(hours):fmt(need)+' Wh';
  document.getElementById('explain').textContent=own?'Estimativa baseada na capacidade informada e na potência dos aparelhos ligados juntos.':'A recomendação inclui uma margem para perdas e segurança.';
  document.getElementById('watts').textContent=fmt(watts)+' W';document.getElementById('energy').textContent=fmt(whDay)+' Wh/dia';document.getElementById('wh').textContent=own?fmt(station)+' Wh':fmt(need)+' Wh';document.getElementById('time').textContent=own?duration(hours):document.getElementById('period').selectedOptions[0].textContent;
- document.getElementById('note').textContent=own?'Consideramos cerca de 76,5% da capacidade nominal disponível após perdas e reserva. Se a estação tiver potência contínua inferior a '+fmt(watts)+' W, talvez não consiga alimentar todos esses aparelhos juntos.': 'Confira na ficha da estação se a potência contínua é superior a '+fmt(watts)+' W. Para geladeiras, bombas e ar-condicionado, verifique também a potência de pico.';
+ document.getElementById('note').textContent=own?'Consideramos cerca de 76,5% da capacidade nominal disponível após perdas e reserva. A estimativa considera todos os aparelhos ligados simultaneamente. Se a estação tiver potência contínua inferior a '+fmt(watts)+' W, talvez não consiga alimentar todos esses aparelhos juntos.': 'Confira na ficha da estação se a potência contínua é superior a '+fmt(watts)+' W. Para geladeiras, bombas e ar-condicionado, verifique também a potência de pico.';
  result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'start'});
 });
 })();
