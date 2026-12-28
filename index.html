@@ -1,91 +1,74 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Descubra rapidamente qual estação de energia atende aos seus aparelhos e por quanto tempo.">
-<title>Calculadora de autonomia | Power Backup Brasil</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Descubra qual estação de energia atende seus aparelhos ou quanto tempo sua estação pode alimentá-los."><title>Calculadora de energia | Power Backup Brasil</title>
 <style>
-:root{--ink:#17251f;--muted:#617168;--paper:#f5f7f2;--white:#fff;--line:#dce4dc;--green:#176b50;--mint:#dff3e9;--amber:#fff2d9;--red:#fde8e5}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:780px;margin:auto;padding:20px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 20px;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.04em}.brand span{color:var(--green)}a{color:var(--green);font-weight:700}.back{border:1px solid var(--line);padding:8px 12px;border-radius:9px;text-decoration:none;background:white;font-size:14px}.hero{padding:30px 0 16px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:800;color:var(--green)}h1{font-size:clamp(29px,5vw,42px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.04em}.lead{color:var(--muted);max-width:640px;margin:0}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 8px 28px #1c352008}h2{font-size:19px;margin:0 0 14px}.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode label{border:1px solid var(--line);border-radius:11px;padding:13px;display:flex;gap:9px;align-items:flex-start;cursor:pointer;font-weight:700}.mode input{width:auto;margin-top:4px;accent-color:var(--green)}.sub{font-size:13px;color:var(--muted);font-weight:400;display:block}.load{display:grid;grid-template-columns:minmax(0,2fr) .75fr .85fr auto;gap:9px;align-items:end;padding:13px 0;border-top:1px solid var(--line)}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.load label{font-size:13px;font-weight:700;color:var(--muted)}input,select{width:100%;min-width:0;padding:10px 11px;border:1px solid #cbd7ce;border-radius:9px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus{outline:2px solid #9bd4b9;border-color:var(--green)}.btn{border:0;border-radius:9px;padding:11px 14px;font:700 14px system-ui;cursor:pointer}.add{background:var(--mint);color:var(--green);margin-top:12px}.remove{background:#f5e9e7;color:#9a3d32;padding:9px 10px}.hint{font-size:13px;color:var(--muted);margin:9px 0 0}.custom{display:none;grid-template-columns:1fr .7fr;gap:9px;margin-top:9px}.custom.show{display:grid}.advanced{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.advanced summary{cursor:pointer;color:var(--green);font-weight:750}.advanced .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.fields .field{margin:0}.existing{display:none}.existing.show{display:grid}.error{display:none;background:var(--red);color:#8d2c22;padding:12px;border-radius:9px;margin:12px 0}.primary{background:var(--green);color:white;width:100%;font-size:16px;padding:15px;margin-top:4px}.result{display:none}.result.show{display:block}.result-main{background:var(--mint);border-radius:12px;padding:18px;margin-bottom:12px}.result-main small{color:#315d4b;font-weight:700}.big{font-size:clamp(28px,5vw,39px);font-weight:850;letter-spacing:-.04em;line-height:1.2}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:13px;background:#f5f7f5;border-radius:10px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:18px;display:block;overflow-wrap:anywhere}.warning{background:var(--amber);padding:13px;border-radius:10px;font-size:13px;margin-top:13px}.footer{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;color:var(--muted);font-size:13px}
-@media(max-width:560px){.load{grid-template-columns:1fr .75fr .85fr}.load .device{grid-column:1/-1}.load .remove{grid-column:3;justify-self:end}.mode{grid-template-columns:1fr}.advanced .fields,.custom{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.top{align-items:flex-start}}
-</style>
-</head>
+:root{--ink:#17251f;--muted:#627168;--bg:#f4f7f3;--line:#dce5dd;--green:#176b50;--pale:#e3f3e9;--white:#fff;--warn:#fff2d9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:720px;margin:auto;padding:18px 15px 42px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--green)}a{color:var(--green);font-weight:700}.back{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 10px;text-decoration:none;font-size:14px}.hero{padding:28px 0 16px}.tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:800}h1{font-size:clamp(29px,5vw,40px);line-height:1.12;letter-spacing:-.04em;margin:7px 0 9px}.lead{color:var(--muted);margin:0}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 7px 22px #173c2408}h2{font-size:19px;margin:0 0 12px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{display:flex;gap:9px;border:1px solid var(--line);border-radius:11px;padding:13px;cursor:pointer;font-weight:750}.choice:has(input:checked){border:2px solid var(--green);background:var(--pale);padding:12px}.choice input{width:auto;accent-color:var(--green)}.choice small{display:block;color:var(--muted);font-weight:400;font-size:13px}.muted{color:var(--muted);font-size:13px;margin:4px 0 12px}.device{display:grid;grid-template-columns:minmax(0,1fr) 105px 105px 38px;gap:8px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}.field{min-width:0;display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:750}input,select{width:100%;min-width:0;border:1px solid #cbd7ce;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}button{font:700 14px system-ui;border:0;border-radius:9px;cursor:pointer;padding:11px}.remove{background:#f6e9e7;color:#963c32;padding:10px}.add{background:var(--pale);color:var(--green);margin-top:12px}.custom{display:none;grid-template-columns:1fr 130px;gap:8px;margin-top:7px}.custom.show{display:grid}.custom input{padding:8px}.hint{font-size:12px;color:var(--muted);margin:9px 0 0}.buy-only,.own-only{display:none}.buy-only.show,.own-only.show{display:block}.period{max-width:280px}.primary{display:block;width:100%;background:var(--green);color:#fff;padding:15px;font-size:16px;margin:16px 0}.error{display:none;background:#fde9e6;color:#8b3028;border-radius:9px;padding:12px;margin:12px 0}.result{display:none}.result.show{display:block}.answer{background:var(--pale);padding:18px;border-radius:12px;margin-bottom:12px}.answer small{font-weight:750;color:#315d4b}.number{font-size:clamp(30px,7vw,43px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin:4px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f4f7f4;padding:12px;border-radius:9px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:17px}.note{background:var(--warn);border-radius:9px;padding:12px;font-size:13px;margin-top:12px}.footer{border-top:1px solid var(--line);padding-top:16px;margin-top:24px;color:var(--muted);font-size:13px}
+@media(max-width:560px){.choices{grid-template-columns:1fr}.device{grid-template-columns:1fr 75px 82px 34px;gap:6px}.device select,.device input{padding:9px 6px;font-size:14px}.custom{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">POWER BACKUP <span>BRASIL</span></div><a class="back" href="https://powerbackupbrasil.blogspot.com/">← Voltar ao blog</a></header>
-<section class="hero"><div class="eyebrow">Ferramenta gratuita</div><h1>Qual estação de energia atende à sua necessidade?</h1><p class="lead">Escolha os aparelhos que deseja manter ligados e informe por quanto tempo pretende usá-los. Nós fazemos os cálculos para você.</p></section>
-<section class="panel"><h2>O que você deseja fazer?</h2><div class="mode">
-<label><input type="radio" name="mode" value="buy" checked><span>Quero comprar uma estação<span class="sub">Descobrir a capacidade indicada para meus aparelhos.</span></span></label>
-<label><input type="radio" name="mode" value="own"><span>Já tenho uma estação<span class="sub">Descobrir por quanto tempo ela pode alimentar meus aparelhos.</span></span></label>
+<section class="hero"><div class="tag">Calculadora gratuita</div><h1>Descubra qual estação você precisa — ou quanto dura a sua</h1><p class="lead">Escolha o que você quer saber. Selecione seus aparelhos e deixe os cálculos com a gente.</p></section>
+<section class="card"><h2>O que você quer descobrir?</h2><div class="choices">
+<label class="choice"><input type="radio" name="mode" value="buy" checked><span>Quero escolher uma estação<small>Descobrir qual capacidade comprar.</small></span></label>
+<label class="choice"><input type="radio" name="mode" value="own"><span>Já tenho uma estação<small>Descobrir quanto tempo ela dura.</small></span></label>
 </div></section>
-<section class="panel"><h2>Quais aparelhos você quer ligar?</h2><p class="hint">Selecione um aparelho, informe a quantidade e as horas de uso por dia.</p>
-<div id="loads"></div>
-<button class="btn add" id="add" type="button">+ Adicionar outro aparelho</button>
-<p class="hint">Cada toque adiciona uma nova linha para escolher outro aparelho da lista. Para um aparelho fora da lista, escolha “Outro aparelho” no seletor.</p>
-<div class="fields" id="buyFields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><div class="field"><label for="days">Por quanto tempo quer manter os aparelhos?</label><select id="days"><option value="0.5">12 horas</option><option value="1" selected>1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option></select></div></div>
-<div class="existing fields" id="existing" style="grid-template-columns:1fr;gap:12px;margin-top:16px"><div class="field"><label for="capacity">Capacidade da sua estação (Wh)</label><input id="capacity" type="number" min="1" placeholder="Ex.: 1024"></div></div>
-
-<details class="advanced"><summary>Ajustes avançados (opcional)</summary><div class="fields">
-<div class="field"><label for="eff">Eficiência do inversor (%)</label><input id="eff" type="number" min="1" max="100" value="90"></div>
-<div class="field"><label for="retention">Energia utilizável da bateria (%)</label><input id="retention" type="number" min="1" max="100" value="85"></div>
-<div class="field"><label for="margin">Margem de segurança (%)</label><input id="margin" type="number" min="0" max="100" value="20"></div>
-</div><p class="hint">Os valores padrão são estimativas. Consulte as especificações do fabricante para um dimensionamento preciso.</p></details>
+<section class="card"><h2 id="deviceTitle">O que você quer manter ligado?</h2><p class="muted" id="deviceHelp">Escolha os aparelhos. Você pode adicionar quantos quiser.</p><div id="devices"></div>
+<button class="add" id="add" type="button">＋ Adicionar aparelho da lista</button>
+<p class="hint">Não encontrou o aparelho? Selecione “Outro aparelho” na lista e informe o nome e a potência aproximada.</p>
+<div class="buy-only show" id="buyFields"><div class="field period" style="margin-top:18px"><label for="period">Por quanto tempo deseja usar os aparelhos?</label><select id="period"><option value="6">6 horas</option><option value="12">12 horas</option><option value="24" selected>1 dia (24 horas)</option><option value="48">2 dias</option><option value="72">3 dias</option></select></div></div>
+<div class="own-only" id="ownFields"><div class="field" style="margin-top:18px;max-width:340px"><label for="station">Qual é a capacidade da sua estação? (Wh)</label><input id="station" type="number" min="1" placeholder="Ex.: 1024"><p class="hint">Você encontra esse número nas especificações da estação. Se estiver escrito 1 kWh, informe 1000 Wh.</p></div></div>
 </section>
-<div class="error" id="error" role="alert"></div><button class="btn primary" id="calculate" type="button">Calcular para mim</button>
-<section class="panel result" id="result" aria-live="polite"><h2>Seu resultado</h2><div class="result-main"><small id="resultLabel">Estação recomendada</small><div class="big" id="headline">—</div><div id="summary"></div></div><div class="stats">
-<div class="stat"><small>Consumo estimado por dia</small><strong id="consumption">—</strong></div><div class="stat"><small>Potência dos aparelhos ligados</small><strong id="power">—</strong></div><div class="stat"><small id="capacityLabel">Capacidade calculada</small><strong id="capacityResult">—</strong></div><div class="stat"><small>Tempo estimado de funcionamento</small><strong id="runtime">—</strong></div>
-</div><div class="warning" id="checks"></div><p class="hint">Estimativa de referência. O resultado real varia conforme o modelo da estação, temperatura, estado da bateria e picos de partida dos aparelhos. Confira sempre os limites indicados pelo fabricante.</p></section>
-<footer class="footer">Power Backup Brasil · Uma orientação simples para escolher sua estação de energia. <a href="https://powerbackupbrasil.blogspot.com/p/metodologia.html">Conheça a metodologia</a>.</footer>
+<div class="error" id="error" role="alert"></div><button class="primary" id="go" type="button">Calcular qual estação comprar</button>
+<section class="card result" id="result" aria-live="polite"><h2>Seu resultado</h2><div class="answer"><small id="answerLabel"></small><div class="number" id="answer">—</div><div id="explain"></div></div><div class="stats"><div class="stat"><small>Potência dos aparelhos juntos</small><strong id="watts">—</strong></div><div class="stat"><small>Consumo estimado em 24 horas</small><strong id="energy">—</strong></div><div class="stat"><small>Capacidade considerada</small><strong id="wh">—</strong></div><div class="stat"><small>Autonomia estimada</small><strong id="time">—</strong></div></div><div class="note" id="note"></div><p class="hint">Estimativa aproximada. O resultado real depende do consumo do aparelho, da eficiência e dos limites de potência da estação. Geladeiras, motores e compressores podem ter picos de partida.</p></section>
+<footer class="footer">Power Backup Brasil · Informação simples para ajudar você a escolher e usar sua estação de energia. <a href="https://powerbackupbrasil.blogspot.com/">Visite o blog</a>.</footer>
 </main>
 <script>
-(function(){
-const catalog=[['Geladeira',150],['TV',100],['Roteador / modem',12],['Notebook',65],['Computador',250],['Ventilador',80],['Iluminação LED',10],['Ar-condicionado',1200],['Carregador de celular',10],['Bomba d’água',500]];
-const loads=document.getElementById('loads');let nextId=0;
-const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-function addLoad(selected=catalog[0][0],qty=1,hours=1){
- const row=document.createElement('div');row.className='load';row.dataset.id=++nextId;
- const opts=catalog.map(([n,w])=>'<option value="'+esc(n)+'" data-w="'+w+'" '+(n===selected?'selected':'')+'>'+esc(n)+'</option>').join('');
- row.innerHTML='<div class="device field"><label>Aparelho</label><select class="deviceSelect">'+opts+'<option value="__custom">Outro aparelho (informar potência)…</option></select><div class="customFields"><input class="customName" aria-label="Nome do aparelho" placeholder="Nome do aparelho"><input class="customWatts" aria-label="Potência em watts" type="number" min="1" placeholder="Potência (W)"></div></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" step="1" value="'+qty+'"></div><div class="field hoursField"><label>Horas/dia</label><input class="hours" type="number" min="0.1" max="24" step=".5" value="'+hours+'"></div><button class="btn remove" type="button">Remover</button>';
- const sel=row.querySelector('.deviceSelect'),custom=row.querySelector('.customFields');
- sel.addEventListener('change',()=>custom.classList.toggle('show',sel.value==='__custom'));
- row.querySelector('.remove').addEventListener('click',()=>row.remove());loads.appendChild(row);
+(()=>{
+const catalog=[['Geladeira',150],['TV',100],['Roteador / modem',12],['Notebook',65],['Computador',250],['Ventilador',80],['Lâmpada LED',10],['Ar-condicionado',1200],['Carregador de celular',10],['Bomba d’água',500],['Freezer',150],['Impressora',50]];
+const list=document.getElementById('devices');let id=0;
+function addDevice(){
+ const row=document.createElement('div');row.className='device';row.dataset.id=++id;
+ const opts=catalog.map(([n,w])=>'<option value="'+w+'">'+n+'</option>').join('');
+ row.innerHTML='<div class="field"><label>Aparelho</label><select class="kind">'+opts+'<option value="custom">Outro aparelho</option></select><div class="custom"><input class="customName" placeholder="Nome do aparelho"><input class="customW" type="number" min="1" placeholder="Potência W"></div></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" value="1"></div><div class="field"><label>Horas/dia</label><input class="hours" type="number" min="0.5" max="24" step="0.5" value="24"></div><button type="button" class="remove" aria-label="Remover aparelho">×</button>';
+ const kind=row.querySelector('.kind');kind.addEventListener('change',()=>row.querySelector('.custom').classList.toggle('show',kind.value==='custom'));
+ row.querySelector('.remove').addEventListener('click',()=>{if(list.children.length>1)row.remove();});
+ list.appendChild(row);syncMode();
 }
-addLoad('Roteador / modem',1,24);addLoad('TV',1,4);addLoad('Geladeira',1,10);
-document.getElementById('add').addEventListener('click',()=>{addLoad(catalog[0][0],1,1);const rows=loads.querySelectorAll('.load');rows[rows.length-1].scrollIntoView({behavior:'smooth',block:'center'});});
 function mode(){return document.querySelector('input[name="mode"]:checked').value;}
-function updateMode(){
- const own=mode()==='own';document.getElementById('existing').classList.toggle('show',own);
- document.getElementById('buyFields').style.display=own?'none':'grid';\n [...loads.querySelectorAll('.hoursField')].forEach(el=>el.style.display=own?'none':'flex');
- document.getElementById('calculate').textContent=own?'Calcular autonomia da minha estação':'Calcular estação recomendada';
+function syncMode(){
+ const own=mode()==='own';document.getElementById('buyFields').classList.toggle('show',!own);document.getElementById('ownFields').classList.toggle('show',own);
+ document.querySelectorAll('.hours').forEach(x=>x.closest('.field').style.display=own?'none':'flex');
+ document.getElementById('deviceTitle').textContent=own?'Quais aparelhos você vai ligar na estação?':'O que você quer manter ligado?';
+ document.getElementById('deviceHelp').textContent=own?'Selecione os aparelhos que ficarão ligados ao mesmo tempo.':'Escolha os aparelhos e informe por quantas horas por dia pretende usá-los.';
+ document.getElementById('go').textContent=own?'Calcular por quanto tempo minha estação dura':'Calcular qual estação comprar';
+ document.getElementById('result').classList.remove('show');
 }
-document.querySelectorAll('input[name="mode"]').forEach(x=>x.addEventListener('change',updateMode));updateMode();
-function showError(s){const e=document.getElementById('error');e.textContent=s;e.style.display='block';}
+document.getElementById('add').addEventListener('click',addDevice);
+document.querySelectorAll('input[name="mode"]').forEach(x=>x.addEventListener('change',syncMode));
+addDevice();syncMode();
 const fmt=n=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(n);
-function runtime(h){if(!isFinite(h)||h<=0)return'—';const mins=Math.round(h*60),d=Math.floor(mins/1440),hr=Math.floor((mins%1440)/60),m=mins%60;return(d?d+'d ':'')+(hr?hr+'h ':'')+(m?m+'min':'')||'menos de 1 min';}
-document.getElementById('calculate').addEventListener('click',()=>{
- const err=document.getElementById('error'),out=document.getElementById('result');err.style.display='none';out.classList.remove('show');
- let dailyWh=0,peakW=0,invalid=false;
- [...loads.querySelectorAll('.load')].forEach(r=>{
-  const sel=r.querySelector('.deviceSelect'),custom=sel.value==='__custom';
-  const name=custom?r.querySelector('.customName').value.trim():sel.value;
-  const w=custom?Number(r.querySelector('.customWatts').value):Number(sel.selectedOptions[0].dataset.w);
-  const q=Number(r.querySelector('.qty').value),h=Number(r.querySelector('.hours').value);
-  if(!name||w<=0||q<=0||h<=0||h>24){invalid=true;return;}
-  dailyWh+=w*q*h;peakW+=w*q;
+function duration(h){if(!isFinite(h)||h<=0)return'—';const m=Math.round(h*60),d=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;return(d?d+' dia(s) ':'')+(hh?hh+' h ':'')+(mm?mm+' min':'')||'menos de 1 min';}
+document.getElementById('go').addEventListener('click',()=>{
+ const error=document.getElementById('error'),result=document.getElementById('result');error.style.display='none';result.classList.remove('show');
+ const own=mode()==='own';let watts=0,whDay=0,invalid=false,customUsed=false;
+ [...list.children].forEach(row=>{
+  const kind=row.querySelector('.kind'),custom=kind.value==='custom';
+  const w=custom?Number(row.querySelector('.customW').value):Number(kind.value);
+  const name=custom?row.querySelector('.customName').value.trim():kind.selectedOptions[0].textContent;
+  const q=Number(row.querySelector('.qty').value),h=own?24:Number(row.querySelector('.hours').value);
+  if(!name||!w||w<=0||!q||q<=0||!h||h<=0||h>24){invalid=true;return;}
+  if(custom)customUsed=true;watts+=w*q;whDay+=w*q*h;
  });
- const own=mode()==='own',days=Number(document.getElementById('days').value),eff=Number(document.getElementById('eff').value)/100,ret=Number(document.getElementById('retention').value)/100,margin=1+Number(document.getElementById('margin').value)/100,cap=Number(document.getElementById('capacity').value);
- if(invalid||peakW<=0||(!own&&dailyWh<=0)||(!own&&(!days||days<=0))||eff<=0||eff>1||ret<=0||ret>1||margin<1){showError('Confira os aparelhos, a quantidade e as horas de uso.');return;}
- if(own&&(!cap||cap<=0)){showError('Informe a capacidade da sua estação em Wh.');return;}
- const required=dailyWh*days/(eff*ret)*margin,usable=cap*eff*ret,actualHours=usable/peakW;
- document.getElementById('resultLabel').textContent=own?'Autonomia estimada da sua estação':'Capacidade recomendada para sua compra';
- document.getElementById('headline').textContent=own?runtime(actualHours):fmt(required)+' Wh';
- document.getElementById('summary').textContent=own?'Tempo aproximado para alimentar os aparelhos selecionados.':'Capacidade estimada para manter os aparelhos pelo período escolhido.';
- document.getElementById('consumption').textContent=fmt(dailyWh)+' Wh/dia';document.getElementById('power').textContent=fmt(peakW)+' W';
- document.getElementById('capacityLabel').textContent=own?'Capacidade informada':'Capacidade recomendada';document.getElementById('capacityResult').textContent=own?fmt(cap)+' Wh':fmt(required)+' Wh';
- document.getElementById('runtime').textContent=own?runtime(actualHours):days+' dia(s) desejado(s)';
- let notes=[];if(own)notes.push('Estimativa considerando todos os aparelhos ligados ao mesmo tempo, usando a potência média de referência de cada um. Confira se a estação suporta essa potência.');
- if(!own)notes.push('Antes da compra, confira também a potência contínua e o pico de partida suportados pela estação.');
- notes.push('Potências de aparelhos são valores típicos e podem variar conforme o modelo.');
- document.getElementById('checks').textContent=notes.join(' ');out.classList.add('show');out.scrollIntoView({behavior:'smooth',block:'start'});
+ if(invalid||watts<=0){error.textContent='Confira a potência, a quantidade e as horas de uso dos aparelhos.';error.style.display='block';return;}
+ const usableFactor=.765,station=Number(document.getElementById('station').value);
+ if(own&&(!station||station<=0)){error.textContent='Informe a capacidade da sua estação em Wh. Exemplo: uma estação de 1 kWh tem 1000 Wh.';error.style.display='block';return;}
+ const hours=own?(station*usableFactor)/watts:NaN;
+ const need=own?station:(whDay*(Number(document.getElementById('period').value)/24)/usableFactor*1.2);
+ document.getElementById('answerLabel').textContent=own?'Com esses aparelhos ligados ao mesmo tempo, sua estação deve durar aproximadamente:':'Para o período escolhido, procure uma estação com capacidade de pelo menos:';
+ document.getElementById('answer').textContent=own?duration(hours):fmt(need)+' Wh';
+ document.getElementById('explain').textContent=own?'Estimativa baseada na capacidade informada e na potência dos aparelhos ligados juntos.':'A recomendação inclui uma margem para perdas e segurança.';
+ document.getElementById('watts').textContent=fmt(watts)+' W';document.getElementById('energy').textContent=fmt(whDay)+' Wh/dia';document.getElementById('wh').textContent=own?fmt(station)+' Wh':fmt(need)+' Wh';document.getElementById('time').textContent=own?duration(hours):document.getElementById('period').selectedOptions[0].textContent;
+ document.getElementById('note').textContent=own?'Consideramos cerca de 76,5% da capacidade nominal disponível após perdas e reserva. Se a estação tiver potência contínua inferior a '+fmt(watts)+' W, talvez não consiga alimentar todos esses aparelhos juntos.': 'Confira na ficha da estação se a potência contínua é superior a '+fmt(watts)+' W. Para geladeiras, bombas e ar-condicionado, verifique também a potência de pico.';
+ result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'start'});
 });
 })();
 </script></body></html>
