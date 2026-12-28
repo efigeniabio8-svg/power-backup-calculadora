@@ -43,10 +43,10 @@ const loads=document.getElementById('loads');let nextId=0;
 function addLoad(selected='Roteador / modem',qty=1,hours=24,customW=null){
 const row=document.createElement('div');row.className='load';row.dataset.id=++nextId;
 const opts=catalog.map(([n,w])=>'<option value="'+n+'" data-w="'+w+'" '+(n===selected?'selected':'')+'>'+n+'</option>').join('');
-row.innerHTML='<div class="device field"><label>Aparelho</label><select class="deviceSelect">'+opts+'<option value="__custom">Adicionar aparelho personalizado…</option></select><input class="customDevice" type="text" placeholder="Nome do aparelho" style="display:none;margin-top:6px"></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" step="1" value="'+qty+'"></div><div class="field"><label>Horas/dia</label><input class="hours" type="number" min="0.1" max="24" step=".5" value="'+hours+'"></div><button class="btn remove" type="button">Remover</button>';
+row.innerHTML='<div class="device field"><label>Aparelho</label><select class="deviceSelect">'+opts+'</select><input class="customDevice" type="text" placeholder="Nome do aparelho" style="display:none;margin-top:6px"></div><div class="field"><label>Quantidade</label><input class="qty" type="number" min="1" step="1" value="'+qty+'"></div><div class="field"><label>Horas/dia</label><input class="hours" type="number" min="0.1" max="24" step=".5" value="'+hours+'"></div><button class="btn remove" type="button">Remover</button>';
 const sel=row.querySelector('.deviceSelect');const name=row.querySelector('.customDevice');
-if(customW!==null){sel.value='__custom';name.style.display='block';name.value=selected;row.dataset.customWatts=customW;}
-sel.addEventListener('change',()=>{name.style.display=sel.value==='__custom'?'block':'none';});
+if(customW!==null){const opt=document.createElement('option');opt.value='__custom';opt.textContent=selected;sel.appendChild(opt);sel.value='__custom';name.value=selected;row.dataset.customWatts=customW;}
+
 row.querySelector('.remove').addEventListener('click',()=>row.remove());loads.appendChild(row);
 }
 addLoad('Roteador / modem',1,24);addLoad('TV',1,4);addLoad('Geladeira',1,10);
