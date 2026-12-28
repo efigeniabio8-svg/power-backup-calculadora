@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calcule o consumo, a capacidade necessária e a autonomia estimada de uma estação de energia.">
+<title>Calculadora de autonomia | Power Backup Brasil</title>
+<style>
+:root{--ink:#17251f;--muted:#617168;--paper:#f5f7f2;--white:#fff;--line:#dce4dc;--green:#176b50;--mint:#dff3e9;--amber:#fff2d9;--red:#fde8e5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:920px;margin:auto;padding:24px 18px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0 26px;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.04em}.brand span{color:var(--green)}a{color:var(--green);font-weight:700}.back{border:1px solid var(--line);padding:9px 13px;border-radius:9px;text-decoration:none;background:white}.hero{padding:36px 0 22px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:800;color:var(--green)}h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:9px 0 12px;letter-spacing:-.04em}.lead{color:var(--muted);max-width:680px;margin:0}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 28px #1c352008}h2{font-size:20px;margin:0 0 15px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label,.field>span{font-weight:700;font-size:14px}input,select{width:100%;min-width:0;padding:11px 12px;border:1px solid #cbd7ce;border-radius:9px;background:#fff;color:var(--ink);font:inherit}input:focus,select:focus{outline:2px solid #9bd4b9;border-color:var(--green)}.loads-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.load{display:grid;grid-template-columns:2fr .8fr .8fr .8fr auto;gap:9px;align-items:end;padding:12px 0;border-top:1px solid var(--line)}.load label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}.btn{border:0;border-radius:9px;padding:11px 15px;font:700 14px inherit;cursor:pointer}.add{background:var(--mint);color:var(--green)}.remove{background:#f5e9e7;color:#9a3d32;padding:10px 12px}.primary{background:var(--green);color:white;width:100%;font-size:16px;padding:15px}.hint{font-size:13px;color:var(--muted);margin:10px 0 0}.result{display:none}.result.show{display:block}.result-main{background:var(--mint);border-radius:12px;padding:18px;margin-bottom:14px}.result-main small{color:#315d4b;font-weight:700}.big{font-size:clamp(28px,5vw,40px);font-weight:850;letter-spacing:-.04em;line-height:1.2}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:13px;background:#f5f7f5;border-radius:10px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:18px;display:block;overflow-wrap:anywhere}.warning{background:var(--amber);padding:13px;border-radius:10px;font-size:13px;margin-top:14px}.error{background:var(--red);color:#8d2c22;padding:12px;border-radius:9px;margin:12px 0;display:none}.footer{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.fields{grid-template-columns:1fr}.load{grid-template-columns:1fr 1fr}.load .device{grid-column:1/-1}.load .remove{grid-column:2;justify-self:end}.stats{grid-template-columns:1fr}.top{align-items:flex-start}.back{font-size:13px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">POWER BACKUP <span>BRASIL</span></div><a class="back" href="https://powerbackupbrasil.blogspot.com/">← Voltar ao blog</a></header>
+<section class="hero"><div class="eyebrow">Ferramenta gratuita · Dimensionamento</div><h1>Calculadora de autonomia de energia</h1><p class="lead">Informe os equipamentos, o tempo de uso e os dias desejados. Veja o consumo estimado e a capacidade de bateria necessária para o seu cenário.</p></section>
+<section class="panel"><h2>1. Equipamentos</h2><div class="loads-head"><span class="hint">Adicione os aparelhos que pretende manter ligados.</span><button class="btn add" id="add">+ Adicionar equipamento</button></div><div id="loads"></div><div class="hint">Use a potência média de funcionamento. Motores e compressores podem exigir potência maior na partida.</div></section>
+<section class="panel"><h2>2. Parâmetros do sistema</h2><div class="fields">
+<div class="field"><label for="days">Dias desejados de autonomia</label><input id="days" type="number" min="0.1" step="0.1" value="1"></div>
+<div class="field"><label for="eff">Eficiência do inversor (%)</label><input id="eff" type="number" min="1" max="100" value="90"></div>
+<div class="field"><label for="retention">Energia utilizável da bateria (%)</label><input id="retention" type="number" min="1" max="100" value="85"></div>
+<div class="field"><label for="capacity">Capacidade da estação (Wh) — opcional</label><input id="capacity" type="number" min="0" placeholder="Ex.: 1024"></div>
+<div class="field"><label for="continuous">Potência contínua da estação (W) — opcional</label><input id="continuous" type="number" min="0" placeholder="Ex.: 1800"></div>
+<div class="field"><label for="surge">Pico de potência disponível (W) — opcional</label><input id="surge" type="number" min="0" placeholder="Ex.: 3000"></div>
+</div><p class="hint">A capacidade em Wh representa energia armazenada; a potência em W representa o limite de aparelhos que podem funcionar simultaneamente.</p></section>
+<div class="error" id="error" role="alert"></div><button class="btn primary" id="calculate">Calcular dimensionamento</button>
+<section class="panel result" id="result" aria-live="polite"><h2>Resultado estimado</h2><div class="result-main"><small>Capacidade nominal recomendada</small><div class="big" id="recommended">—</div><div id="daily"></div></div><div class="stats">
+<div class="stat"><small>Consumo diário</small><strong id="consumption">—</strong></div><div class="stat"><small>Potência simultânea</small><strong id="power">—</strong></div><div class="stat"><small>Autonomia com a estação informada</small><strong id="runtime">—</strong></div>
+</div><div class="warning" id="checks"></div><p class="hint">Estimativa teórica. A autonomia real varia conforme temperatura, idade e estado da bateria, curva de descarga, eficiência em diferentes cargas, picos de partida e consumo variável dos aparelhos. Confirme sempre os limites e as especificações do fabricante.</p></section>
+<footer class="footer">Power Backup Brasil · Informação técnica para ajudar você a escolher e dimensionar seu backup de energia. <a href="https://powerbackupbrasil.blogspot.com/p/metodologia.html">Conheça a metodologia</a>.</footer>
+</main>
+<script>
+(function(){
+const loads=document.getElementById('loads');let count=0;
+function addLoad(name='',watts='',qty=1,hours=1){const id=++count;const row=document.createElement('div');row.className='load';row.innerHTML='<div class="device"><label>Equipamento</label><input aria-label="Nome do equipamento" class="name" placeholder="Ex.: Roteador" value=""></div><div><label>Potência (W)</label><input class="watts" type="number" min="0" step="any" value="'+watts+'" placeholder="W"></div><div><label>Quantidade</label><input class="qty" type="number" min="1" step="1" value="'+qty+'"></div><div><label>Horas/dia</label><input class="hours" type="number" min="0" max="24" step=".1" value="'+hours+'"></div><button class="btn remove" type="button" aria-label="Remover equipamento">Remover</button>';row.querySelector('.name').value=name;row.querySelector('.remove').addEventListener('click',()=>{row.remove();if(!loads.children.length)addLoad();});loads.appendChild(row);}
+addLoad('Roteador',12,1,24);addLoad('TV',100,1,4);addLoad('Geladeira (média)',100,1,10);
+document.getElementById('add').addEventListener('click',()=>addLoad());
+const fmt=n=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(n);
+function runtime(h){if(!isFinite(h)||h<=0)return'—';const mins=Math.round(h*60);const d=Math.floor(mins/1440),hr=Math.floor((mins%1440)/60),m=mins%60;return (d?d+'d ':'')+(hr?hr+'h ':'')+(m?m+'min':'')||'menos de 1 min';}
+document.getElementById('calculate').addEventListener('click',()=>{
+const err=document.getElementById('error'),out=document.getElementById('result');err.style.display='none';out.classList.remove('show');
+const rows=[...loads.querySelectorAll('.load')];let dailyWh=0,peakW=0,missing=false;
+rows.forEach(r=>{const w=Number(r.querySelector('.watts').value),q=Number(r.querySelector('.qty').value),h=Number(r.querySelector('.hours').value);if(!w||!q||h<0||h>24){missing=true;return;}peakW+=w*q;dailyWh+=w*q*h;});
+const days=Number(document.getElementById('days').value),eff=Number(document.getElementById('eff').value)/100,ret=Number(document.getElementById('retention').value)/100,cap=Number(document.getElementById('capacity').value),cont=Number(document.getElementById('continuous').value),surge=Number(document.getElementById('surge').value);
+if(missing||dailyWh<=0||!days||days<=0||eff<=0||eff>1||ret<=0||ret>1){err.textContent='Confira os equipamentos, a potência, as horas de uso e os parâmetros informados.';err.style.display='block';return;}
+const required=dailyWh*days/(eff*ret), usable=cap*eff*ret, actualHours=cap>0?(usable/(dailyWh/24)):NaN;
+document.getElementById('recommended').textContent=fmt(required)+' Wh';
+document.getElementById('daily').textContent=fmt(dailyWh)+' Wh/dia · '+days+' dia(s) de autonomia';
+document.getElementById('consumption').textContent=fmt(dailyWh)+' Wh/dia';
+document.getElementById('power').textContent=fmt(peakW)+' W';
+document.getElementById('runtime').textContent=cap>0?runtime(actualHours):'Informe a capacidade';
+let notes=[];if(cont>0&&peakW>cont)notes.push('A potência simultânea calculada supera a potência contínua informada.');if(surge>0&&peakW>surge)notes.push('A potência simultânea calculada supera o pico informado.');if(cap>0)notes.push(cap>=required?'A capacidade informada atende à estimativa de energia.':'A capacidade informada fica abaixo da capacidade recomendada.');else notes.push('Informe a capacidade da estação para estimar a autonomia com um equipamento existente.');notes.push('Verifique também os picos de partida e os limites individuais das saídas.');document.getElementById('checks').textContent=notes.join(' ');
+out.classList.add('show');out.scrollIntoView({behavior:'smooth',block:'start'});
+});
+})();
+</script></body></html>
